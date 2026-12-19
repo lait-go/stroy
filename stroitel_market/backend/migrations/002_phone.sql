@@ -1,0 +1,4 @@
+ALTER TABLE products ADD COLUMN IF NOT EXISTS phone TEXT NOT NULL DEFAULT '+7 928 000-00-00';
+ALTER TABLE listings ALTER COLUMN phone SET DEFAULT '+7 928 000-00-00';
+UPDATE products SET phone = '+7 928 100-00-00' WHERE phone IS NULL OR phone = '';
+UPDATE listings SET phone = '+7 928 000-00-00' WHERE phone IS NULL OR phone = '';
